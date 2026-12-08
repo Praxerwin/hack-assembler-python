@@ -1,0 +1,1 @@
+"""Functional Hack assembler."""

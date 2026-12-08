@@ -1,0 +1,29 @@
+name: Assembler tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: OOP tests
+            module: tests.test_oop
+          - name: FP tests
+            module: tests.test_fp
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Run unittest
+        run: python -m unittest -v ${{ matrix.module }}
